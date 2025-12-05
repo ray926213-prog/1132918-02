@@ -1,0 +1,148 @@
+:root{
+    --bg: #1b1f3b;        /* 背景色 */
+    --text: #f1f1f1;      /* 文字 */
+    --x: #ff595e;         /* X 顏色 */
+    --o: #4ecdc4;         /* O 顏色 */
+    --win: #ffe66d;       /* 勝利顏色 */
+}
+
+/* 基礎設定 */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body{
+    margin: 0;
+    font-family: 'Noto Sans TC', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+/* 內容置中容器 */
+.container{
+    width: min(720px, 96%);
+    text-align: center;
+    margin: 0 auto;
+}
+
+h1{
+    margin: 0 0 16px 0;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.status{
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+
+/* ===== 棋盤 (board) ===== */
+.board{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+
+    width: min(560px, 92%);
+    aspect-ratio: 1 / 1;    /* 完全正方形棋盤 */
+
+    padding: 14px;
+    border-radius: 14px;
+    margin: 0 auto;         /* 置中 */
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(6px);
+}
+
+/* ===== 每一格 (cell) ===== */
+.cell{
+    border-radius: 12px;
+    background: linear-gradient(180deg, #22264d, #1e2245);
+    border: 1px solid rgba(255,255,255,0.05);
+    font-weight: 800;
+    color: var(--text);
+    cursor: pointer;
+
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    /* ★ 保證 cell 永遠固定比例，不會因內容變形 */
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+
+    /* ★ 保證 X/O 都置中且不撐爆 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 48px;
+    line-height: 1;
+}
+
+/* ★ 點擊時完全不縮放、不跳動 */
+.cell:active{
+    transform: none !important;
+}
+
+/* X / O 顏色 */
+.cell.x { color: var(--x); }
+.cell.o { color: var(--o); }
+
+/* 勝利效果 */
+.cell.win{
+    background: var(--win);
+    color: #000;
+}
+
+/* ===== 控制按鈕區 ===== */
+.controls{
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+button{
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 0;
+
+    background: #2d325a; 
+    color: var(--text);
+    cursor: pointer;
+
+    font-size: 16px;
+
+    /* 禁止按下縮放 */
+    transform: none !important;
+    transition: background .2s ease;
+}
+
+button:hover{
+    background: #3a3f70;
+}
+
+button:active{
+    background: #24284a;
+    transform: none !important;
+}
+
+button:disabled{
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* ===== 計分板 ===== */
+.scoreboard{
+    margin-top: 20px;
+    text-align: left;
+    display: inline-block;
+}
+
+.scoreboard h2{
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
